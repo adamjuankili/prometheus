@@ -1,0 +1,99 @@
+{
+  "about": "The same choices as the VIctory-NVIDIA F1 menu (crates/victory-gpu/src/host/menu.rs), saved to the same file (%LOCALAPPDATA%\\victory\\victory-settings.txt). The first value of each is the default.",
+  "sections": [
+    {
+      "id": "picture", "title": "Picture", "icon": "monitor",
+      "items": [
+        { "key": "VICTORY_MENU_CONSOLE", "label": "Console", "desc": "Series X: full lighting and detail, heavier. Series S: the game picks the smaller console's settings, much lighter.",
+          "values": [["series-x", "Series X"], ["series-s", "Series S (lighter)"]] },
+        { "key": "VICTORY_MENU_RES", "label": "Resolution (Series X)", "desc": "The picture size on Series X. 2560×1440 is this fork's default; 3840×2160 is the console's original 4K.",
+          "values": [["1440", "2560×1440"], ["1080to1440", "1080p → 1440p"], ["4k", "3840×2160 (4K)"]], "when": { "VICTORY_MENU_CONSOLE": ["series-x", ""] } },
+        { "key": "VICTORY_MENU_S_RES", "label": "Internal resolution (Series S)", "desc": "The size the game draws at on Series S; the picture comes out at 1920×1080. With DLSS on, each size is a DLSS mode.",
+          "values": [["1080", "1920×1080 (DLAA)"], ["720", "1280×720 (the game)"], ["626", "1113×626"], ["540", "960×540 (fastest)"]], "when": { "VICTORY_MENU_CONSOLE": ["series-s"] } },
+        { "key": "VICTORY_MENU_DLSS", "label": "DLSS", "desc": "NVIDIA's DLSS in place of the game's upscaler. Quality is sharper, Performance is faster. DLAA draws at full resolution.",
+          "values": [["quality", "Quality"], ["balanced", "Balanced"], ["performance", "Performance"], ["dlaa", "DLAA (native)"], ["off", "Off"]] },
+        { "key": "VICTORY_DLSS_PRESET", "label": "DLSS model", "desc": "Which DLSS network is used. Default lets NVIDIA choose; K is the newest transformer model.",
+          "values": [["", "Default"], ["k", "K"], ["j", "J"], ["m", "M"], ["l", "L"]] },
+        { "key": "VICTORY_MENU_FPS", "label": "FPS limit", "desc": "The most frames per second. 30 is the game's own pace on the console.",
+          "values": [["1000", "No limit"], ["120", "120"], ["60", "60"], ["30", "30 (the game)"]] }
+      ]
+    },
+    {
+      "id": "framegen", "title": "Frame generation", "icon": "layers",
+      "items": [
+        { "key": "VICTORY_MENU_FRAMEGEN", "label": "Frame generation", "desc": "Frames shown for each real frame. Motion gets much smoother, but the controls still answer at the real rate. More than 2× needs an RTX 50.",
+          "values": [["0", "Off"], ["2", "2×"], ["3", "3×"], ["4", "4×"], ["5", "5×"], ["6", "6× (most)"]] },
+        { "key": "VICTORY_MENU_FG_TYPE", "label": "Generation type", "desc": "Auto uses DLSS's where the card has it (RTX 40 and 50) and AMD's FSR 3 on the others.",
+          "values": [["auto", "Auto"], ["dlss", "DLSS"], ["fsr", "FSR 3 (older cards)"]] },
+        { "key": "VICTORY_MFG_UNLOCKER", "label": "MFG Unlocker (RTX 20/30)", "desc": "A third-party mod that unlocks DLSS frame generation on RTX 20 and 30. Not needed on RTX 40 and 50.",
+          "values": [["", "Off"], ["1", "On"]] }
+      ]
+    },
+    {
+      "id": "light", "title": "Lighting and effects", "icon": "sun",
+      "items": [
+        { "key": "VICTORY_AMBIENT", "label": "Light estimate", "desc": "Without the game's ray tracing, this fork estimates the indirect light. Higher brightens shadows and interiors.",
+          "values": [["0.8", "0.8"], ["1", "1"], ["0.5", "0.5"], ["", "Off"]] },
+        { "key": "VICTORY_AMBIENT_SPECULAR", "label": "Reflection estimate", "desc": "Approximate reflections in place of the ray-traced ones.",
+          "values": [["1", "On"], ["", "Off"]] },
+        { "key": "VICTORY_AMBIENT_AIR", "label": "Fog limit", "desc": "How much the fog may brighten against the light around it. Stops white, hazy rooms.",
+          "values": [["1.5", "1.5"], ["1", "1"], ["2", "2"], ["", "No limit"]] },
+        { "key": "VICTORY_WATER_LIGHT", "label": "Water lighting", "desc": "Lighting of the water's surface.",
+          "values": [["", "On"], ["0", "Off"]] },
+        { "key": "VICTORY_LEAVE_OUT", "label": "Heat haze and decal defrag", "desc": "Two passes that cost ~5.6 ms of card time per frame and blur the picture in blocks. Leaving them out is recommended.",
+          "values": [["02384a60fda6f2d0,731a39171b568298", "Leave out"], ["", "Run (slower)"]] },
+        { "key": "VICTORY_BVH_BUILDER", "label": "Ray tracing", "desc": "The game's ray-tracing structure builder. On NVIDIA it is slow and broken; leave it off.",
+          "values": [["", "Off"], ["1", "On (slow, broken)"]] }
+      ]
+    },
+    {
+      "id": "input", "title": "Screen and controls", "icon": "gamepad",
+      "items": [
+        { "key": "VICTORY_FULLSCREEN", "label": "Fullscreen (borderless)", "desc": "The game's window fills the whole screen, with no border. On an ultrawide (21:9) screen the 16:9 picture keeps its shape, with black bars at the sides.",
+          "values": [["", "Off"], ["1", "On"]] },
+        { "key": "VICTORY_FULLSCREEN_STRETCH", "label": "Fullscreen: stretch to fill", "desc": "With fullscreen on a screen of another shape (ultrawide), stretch the picture over the whole screen instead of black bars. People look wider.",
+          "values": [["", "Off"], ["1", "On"]] },
+        { "key": "VICTORY_FPS_LINE", "label": "FPS in the corner", "desc": "Shows frames per second in the corner of the screen. Changes at once, with the game open.",
+          "values": [["1", "On"], ["0", "Off"]], "live": true },
+        { "key": "VICTORY_PANEL", "label": "Stats panel (F3)", "desc": "The F3 panel of numbers. Changes at once.",
+          "values": [["0", "Off"], ["1", "On"]], "live": true },
+        { "key": "VICTORY_MNK", "label": "Mouse and keyboard", "desc": "Play with mouse and keyboard instead of a controller. The keys are in bindings.ini (button below).",
+          "values": [["", "Off"], ["1", "On"]] },
+        { "key": "VICTORY_MOUSE_CAPTURE", "label": "Hold the mouse", "desc": "The cursor stays inside the game's window while it has focus.",
+          "values": [["", "Off"], ["1", "On"]] },
+        { "key": "VICTORY_IME_ENGLISH", "label": "English keyboard", "desc": "Switches the layout to English (US) while you play, so the keys match the game's.",
+          "values": [["", "Off"], ["1", "On"]] }
+      ]
+    },
+    {
+      "id": "advanced", "title": "Performance (advanced)", "icon": "cpu",
+      "note": "The emulator's internal settings. The defaults are the fastest measured; change one at a time and compare the FPS on the home page.",
+      "items": [
+        { "key": "VICTORY_THIN", "label": "Thin lists (THIN)", "desc": "Records the game's draw lists on emulator threads. Faster on most PCs; on some, heads can go missing.",
+          "values": [["1", "On"], ["", "Off"]] },
+        { "key": "VICTORY_ASYNC_SUBMIT", "label": "Async submit", "desc": "Needed for frame generation when THIN is off.",
+          "values": [["", "Off"], ["1", "On"]] },
+        { "key": "VICTORY_JOIN_PARTS", "label": "Join parts", "desc": "Joins the game's back-to-back submits into one (less work per frame).",
+          "values": [["8", "8"], ["", "1 (off)"]] },
+        { "key": "VICTORY_RELAY", "label": "Relay", "desc": "How the card's results get back to the game's memory. 2 is fastest; 1 fixes stretched bodies if you see them.",
+          "values": [["2", "2"], ["1", "1"], ["0", "0 (off)"]] },
+        { "key": "VICTORY_CARD_STEPS", "label": "Card steps", "desc": "Parts of the copy work done by the graphics card instead of the processor.",
+          "values": [["2", "2"], ["1", "1"], ["0", "0 (off)"]] },
+        { "key": "VICTORY_INDIRECT_BATCH", "label": "Indirect draw batch", "desc": "Prepares indirect draws in batches.",
+          "values": [["2", "2"], ["1", "1"], ["0", "0 (off)"]] },
+        { "key": "VICTORY_CARD_BUFFERS_MIN_KB", "label": "Card comparisons from (KB)", "desc": "Copies bigger than this are compared by the graphics card, not the processor.",
+          "values": [["64", "64"], ["1024", "1024"]] },
+        { "key": "VICTORY_TEXTURE_NO_WAIT", "label": "No-wait textures", "desc": "Doesn't wait for new textures: fewer hitches, sometimes a texture shows up a little later.",
+          "values": [["1", "On"], ["", "Off"]] },
+        { "key": "VICTORY_EARLY_DEPTH", "label": "Early depth test", "desc": "Keeps the console's early depth test in the shaders.",
+          "values": [["1", "On"], ["", "Off"]] },
+        { "key": "VICTORY_WC_NO_BACK", "label": "Skip big copy-backs", "desc": "Shader writes to big copies stay on the card (~5 ms less per frame).",
+          "values": [["1", "On"], ["", "Off"]] },
+        { "key": "VICTORY_SOFT_VIEWS", "label": "Soft views", "desc": "Avoids freezes on camera cuts in cutscenes.",
+          "values": [["copies", "On"], ["", "Off"]] },
+        { "key": "VICTORY_PORT_CONSTANTS", "label": "Constants in place", "desc": "Experimental: the constant heap read in place.",
+          "values": [["", "Off"], ["1", "On"]] }
+      ]
+    }
+  ]
+}

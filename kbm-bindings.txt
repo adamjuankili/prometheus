@@ -1,0 +1,48 @@
+# Keyboard and mouse: the one binding table (VICTORY_KBM=1, VICTORY_NATIVE_KBM=1).
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# One line per pad control: `Control = Key, Key, ...`. The first key is the one the
+# on-screen prompts show; any further keys on the line are declared aliases (they do the
+# same, and are shown nowhere). A control may have one line only, and a key may stand in
+# one line only: a file that breaks either rule is refused (the last good table stays).
+# From this table come the stand-in pad's keys, the native key relay's keys
+# (VICTORY_NATIVE_KBM) and the prompt icons' glyph map (`victory kbm --glyphs`).
+#
+# Keys: A-Z and 0-9 (by where they are on a US keyboard, so the same keys under the
+# fingers on every layout), Space, Tab, Enter, Esc, Backspace, Shift, Ctrl, Alt (either
+# side; LShift, RShift, LCtrl, RCtrl, LAlt, RAlt for one), Up, Down, Left, Right, Insert,
+# Delete, Home, End, PageUp, PageDown, CapsLock, Numpad0-Numpad9, Comma, Period, Minus,
+# Equals, Semicolon, Quote, Slash, Backslash, Backquote, LeftBracket, RightBracket,
+# Mouse1 (left), Mouse2 (right), Mouse3 (middle), Mouse4, Mouse5, WheelUp, WheelDown,
+# or a Windows virtual key code such as 0xA2.
+# Controls: A B X Y LB RB LT RT LS RS Menu View DpadUp DpadDown DpadLeft DpadRight,
+# MoveUp MoveDown MoveLeft MoveRight (left stick), LookUp LookDown LookLeft LookRight
+# (right stick; the mouse is the right stick too, once a click in the picture took it).
+#
+# Default: Project Neptune 1.0.0's layout, without its double binding (the letter Y was a
+# second key for the pad's Y, beside Tab).
+MouseSpeed = 1.0
+A = Enter, Space
+B = Backspace
+X = X
+Y = Tab
+LB = Q
+RB = Z
+LT = E, Mouse2
+RT = C, Mouse1
+LS = F, Shift
+RS = H, Ctrl
+Menu = Esc
+View = V
+DpadUp = Up, WheelUp
+DpadDown = Down, WheelDown
+DpadLeft = Left
+DpadRight = Right
+MoveUp = W
+MoveDown = S
+MoveLeft = A
+MoveRight = D
+LookUp = I
+LookDown = K
+LookLeft = J
+LookRight = L
